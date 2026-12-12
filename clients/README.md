@@ -149,6 +149,24 @@ composer serve
 
 Open `http://localhost:8000`.
 
+## Checking the database connection
+
+If the portal shows "Something went wrong", test the connection from the machine
+that is serving it — the server's `.env` is a different file from the one on your
+laptop, so each has to be checked where it runs:
+
+```bash
+php scripts/check_db.php
+```
+
+It reports the extension, the configured cluster (never the password), DNS, the
+authentication handshake, the collection counts and write permission.
+
+A failure at the DNS step means the cluster hostname no longer resolves, which
+normally means the Atlas cluster was deleted or terminated — free M0 clusters are
+removed after a long idle period. Create a new one, add a database user, allowlist
+the server's IP, and paste the new string into `MONGODB_URI`.
+
 ## Notification Scheduling
 
 The scheduler script finds clients with meetings due in the next 30 minutes and with no previous notification marker, sends email and PWA push notifications, then marks them as notified.
