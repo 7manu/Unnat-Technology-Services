@@ -2942,3 +2942,222 @@ h3 {
   .pb-grid, .pb-cols-2, .pb-cols-4, .pb-gallery { grid-template-columns: 1fr; }
   .pb-gallery.pb-cols-3, .pb-gallery.pb-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---------------------------------------------------------------------
+   Header login button and the sign-in popup
+
+   Written mobile first, unlike the rest of this file: the base rules are
+   the phone layout (a bottom sheet) and the min-width query upgrades it to
+   a centred card. The trigger sits outside the collapsible menu so signing
+   in never costs an extra tap on a phone.
+   ------------------------------------------------------------------ */
+.nav-side {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-login {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  color: var(--ink-950);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.nav-login:hover {
+  background: var(--surface-blue);
+  border-color: var(--blue-500);
+}
+
+.nav-login:active { transform: translateY(1px); }
+.nav-login svg { flex: 0 0 auto; }
+
+/* Dialog ------------------------------------------------------------ */
+.login-dialog {
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  margin: auto auto 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+}
+
+.login-dialog::backdrop {
+  background: rgba(7, 17, 38, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.login-sheet {
+  position: relative;
+  padding: 12px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
+  border-radius: 26px 26px 0 0;
+  box-shadow: var(--shadow-lg);
+}
+
+.login-dialog[open] .login-sheet {
+  animation: login-sheet-up 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes login-sheet-up {
+  from { opacity: 0; transform: translateY(16%); }
+  to { opacity: 1; transform: none; }
+}
+
+.login-grabber {
+  display: block;
+  width: 42px;
+  height: 4px;
+  margin: 0 auto 16px;
+  background: var(--line);
+  border-radius: 999px;
+}
+
+.login-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  color: var(--ink-600);
+  background: rgba(0, 0, 0, 0.04);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  place-items: center;
+}
+
+.login-close:hover { color: var(--ink-950); background: rgba(0, 0, 0, 0.08); }
+
+.login-sheet h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.login-intro {
+  margin: 0 0 18px;
+  color: var(--ink-600);
+  font-size: 0.92rem;
+}
+
+.login-options {
+  display: grid;
+  gap: 10px;
+}
+
+.login-option {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 15px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.login-option:hover,
+.login-option:focus-visible {
+  border-color: var(--blue-500);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.login-option-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  color: var(--blue-700);
+  background: var(--surface-blue);
+  border-radius: 14px;
+  place-items: center;
+}
+
+.login-option-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.login-option-text strong {
+  color: var(--ink-950);
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.login-option-text span {
+  color: var(--ink-600);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.login-option-go {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--ink-600);
+  transition: transform 180ms ease;
+}
+
+.login-option:hover .login-option-go { transform: translateX(3px); color: var(--blue-700); }
+
+.login-note {
+  margin: 16px 0 0;
+  color: var(--ink-600);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* Tablet and up: a centred card instead of a sheet. */
+@media (min-width: 640px) {
+  .login-dialog {
+    width: min(460px, calc(100vw - 40px));
+    margin: auto;
+  }
+
+  .login-sheet {
+    padding: 26px 26px 24px;
+    border-radius: var(--radius-lg);
+  }
+
+  .login-dialog[open] .login-sheet { animation-name: login-card-in; }
+
+  @keyframes login-card-in {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .login-grabber { display: none; }
+  .login-sheet h2 { font-size: 1.5rem; }
+  .login-option { padding: 16px; }
+}
+
+/* The menu button only exists on narrow screens, so drop the gap there. */
+@media (min-width: 901px) {
+  .nav-side { gap: 22px; }
+}
+
+/* Only the smallest phones drop the label; 360px and 375px keep it. */
+@media (max-width: 345px) {
+  .nav-login { padding: 0 11px; }
+  .nav-login span { display: none; }
+}
+
+body.login-open { overflow: hidden; }

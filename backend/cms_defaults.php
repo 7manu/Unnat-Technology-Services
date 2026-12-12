@@ -63,6 +63,19 @@ return [
     ['key' => 'header.nav.toggle_label', 'page' => 'Header', 'section' => 'Navigation', 'label' => 'Mobile menu button label', 'type' => 'text', 'value' => 'Open navigation'],
     ['key' => 'header.nav.header_aria', 'page' => 'Header', 'section' => 'Navigation', 'label' => 'Header landmark label', 'type' => 'text', 'value' => 'Main header'],
 
+    ['key' => 'header.login.button_label', 'page' => 'Header', 'section' => 'Login menu', 'label' => 'Login button text', 'type' => 'text', 'value' => 'Login'],
+    ['key' => 'header.login.button_aria', 'page' => 'Header', 'section' => 'Login menu', 'label' => 'Login button screen-reader label', 'type' => 'text', 'value' => 'Open the login options'],
+    ['key' => 'header.login.title', 'page' => 'Header', 'section' => 'Login menu', 'label' => 'Popup heading', 'type' => 'text', 'value' => 'Sign in'],
+    ['key' => 'header.login.intro', 'page' => 'Header', 'section' => 'Login menu', 'label' => 'Popup intro line', 'type' => 'text', 'value' => 'Choose the portal you need.'],
+    ['key' => 'header.login.close_label', 'page' => 'Header', 'section' => 'Login menu', 'label' => 'Close button label', 'type' => 'text', 'value' => 'Close'],
+    ['key' => 'header.login.client_title', 'page' => 'Header', 'section' => 'Login menu', 'label' => 'Client option — title', 'type' => 'text', 'value' => 'Client portal'],
+    ['key' => 'header.login.client_copy', 'page' => 'Header', 'section' => 'Login menu', 'label' => 'Client option — description', 'type' => 'text', 'value' => 'Track your project progress, payments, bills and receipts.'],
+    ['key' => 'header.login.client_url', 'page' => 'Header', 'section' => 'Login menu', 'label' => 'Client option — link', 'type' => 'url', 'value' => 'https://clients.unnattechnologyservices.com/login'],
+    ['key' => 'header.login.admin_title', 'page' => 'Header', 'section' => 'Login menu', 'label' => 'Admin option — title', 'type' => 'text', 'value' => 'Admin panel'],
+    ['key' => 'header.login.admin_copy', 'page' => 'Header', 'section' => 'Login menu', 'label' => 'Admin option — description', 'type' => 'text', 'value' => 'Manage website content, pages, blog, products and SEO.'],
+    ['key' => 'header.login.admin_url', 'page' => 'Header', 'section' => 'Login menu', 'label' => 'Admin option — link', 'type' => 'url', 'value' => 'login.php'],
+    ['key' => 'header.login.note', 'page' => 'Header', 'section' => 'Login menu', 'label' => 'Helper line below the options', 'type' => 'text', 'value' => 'No account yet? Call +91 96908 05228 and we will set one up for you.'],
+
     /* ---------------------------------------------------------------------
      * HOME PAGE — hero
      * ------------------------------------------------------------------ */

@@ -19,7 +19,7 @@ declare(strict_types=1);
  * stored in cms_settings and only runs the installer when they differ, so a
  * normal page load costs nothing.
  */
-const CMS_SCHEMA_VERSION = '2026.08.10';
+const CMS_SCHEMA_VERSION = '2026.12.12';
 
 /* =====================================================================
  * Connection

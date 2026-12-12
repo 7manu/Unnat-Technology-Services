@@ -247,3 +247,52 @@
     }
   }
 })();
+
+/* ---------------------------------------------------------------------
+   Sign-in popup
+
+   Uses a native <dialog>, so Escape, focus trapping and inerting the page
+   behind come from the browser. Only the backdrop click, the scroll lock
+   and a no-<dialog> fallback are handled here.
+   ------------------------------------------------------------------ */
+(function () {
+  "use strict";
+
+  const dialog = document.getElementById("login-dialog");
+  const openers = document.querySelectorAll("[data-login-open]");
+  if (!dialog || !openers.length) return;
+
+  const supportsDialog = typeof dialog.showModal === "function";
+
+  const close = function () {
+    if (supportsDialog && dialog.open) dialog.close();
+    document.body.classList.remove("login-open");
+  };
+
+  openers.forEach(function (opener) {
+    opener.addEventListener("click", function () {
+      if (!supportsDialog) {
+        /* Very old browser: send them straight to the admin login. */
+        const fallback = dialog.querySelector(".login-option:last-of-type");
+        if (fallback) window.location.href = fallback.getAttribute("href");
+        return;
+      }
+      dialog.showModal();
+      document.body.classList.add("login-open");
+    });
+  });
+
+  dialog.querySelectorAll("[data-login-close]").forEach(function (button) {
+    button.addEventListener("click", close);
+  });
+
+  /* A click on the backdrop lands on the dialog itself, not the sheet. */
+  dialog.addEventListener("click", function (event) {
+    if (event.target === dialog) close();
+  });
+
+  /* Escape fires the browser's own close, so release the scroll lock too. */
+  dialog.addEventListener("close", function () {
+    document.body.classList.remove("login-open");
+  });
+})();

@@ -59,7 +59,7 @@ $navIsCurrent = static function (string $url) use ($currentPath): bool {
           <img src="<?= cms_text('global.brand.logo') ?>" width="46" height="46" alt="" fetchpriority="high" />
           <span><?= cms_text('header.brand.text') ?></span>
         </a>
-        <button class="nav-toggle" type="button" aria-label="<?= cms_text('header.nav.toggle_label') ?>" aria-controls="primary-navigation" aria-expanded="false"><span></span></button>
+        <div class="nav-side">
         <nav class="primary-nav" id="primary-navigation" aria-label="<?= cms_text('header.nav.aria_label') ?>">
           <?php foreach ($navItems as $item): ?>
             <?php
@@ -75,7 +75,58 @@ $navIsCurrent = static function (string $url) use ($currentPath): bool {
             <a<?= $classes !== '' ? ' class="' . e($classes) . '"' : '' ?> href="<?= e($url) ?>"<?= $target !== '_self' ? ' target="' . e($target) . '"' : '' ?><?= $rel !== '' ? ' rel="' . e($rel) . '"' : '' ?><?= $navIsCurrent((string) $item['url']) ? ' aria-current="page"' : '' ?>><?= e((string) $item['label']) ?><?= $isButton ? ' <span class="button-arrow" aria-hidden="true">↗</span>' : '' ?></a>
           <?php endforeach; ?>
         </nav>
+
+        <button class="nav-login" type="button" data-login-open aria-haspopup="dialog" aria-controls="login-dialog" aria-label="<?= cms_text('header.login.button_aria') ?>">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" /></svg>
+          <span><?= cms_text('header.login.button_label') ?></span>
+        </button>
+
+        <button class="nav-toggle" type="button" aria-label="<?= cms_text('header.nav.toggle_label') ?>" aria-controls="primary-navigation" aria-expanded="false"><span></span></button>
+        </div>
       </div>
     </header>
+
+    <?php /* One popup, both destinations. Bottom sheet on phones, centred card above. */ ?>
+    <dialog class="login-dialog" id="login-dialog" aria-labelledby="login-dialog-title">
+      <div class="login-sheet">
+        <span class="login-grabber" aria-hidden="true"></span>
+        <button class="login-close" type="button" data-login-close aria-label="<?= cms_text('header.login.close_label') ?>">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M5 5l14 14M19 5L5 19" /></svg>
+        </button>
+
+        <h2 id="login-dialog-title"><?= cms_text('header.login.title') ?></h2>
+        <p class="login-intro"><?= cms_text('header.login.intro') ?></p>
+
+        <div class="login-options">
+          <a class="login-option" href="<?= cms_link('header.login.client_url') ?>">
+            <span class="login-option-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+            </span>
+            <span class="login-option-text">
+              <strong><?= cms_text('header.login.client_title') ?></strong>
+              <span><?= cms_text('header.login.client_copy') ?></span>
+            </span>
+            <span class="login-option-go" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6" /></svg>
+            </span>
+          </a>
+
+          <a class="login-option" href="<?= cms_link('header.login.admin_url') ?>">
+            <span class="login-option-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9.5 12l1.8 1.8 3.4-3.6" /></svg>
+            </span>
+            <span class="login-option-text">
+              <strong><?= cms_text('header.login.admin_title') ?></strong>
+              <span><?= cms_text('header.login.admin_copy') ?></span>
+            </span>
+            <span class="login-option-go" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6" /></svg>
+            </span>
+          </a>
+        </div>
+
+        <p class="login-note"><?= cms_text('header.login.note') ?></p>
+      </div>
+    </dialog>
 
     <main id="main-content">
