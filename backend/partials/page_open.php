@@ -43,10 +43,10 @@ $navIsCurrent = static function (string $url) use ($currentPath): bool {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/theme/css/uts-modern.css" />
+    <link rel="stylesheet" href="<?= e(cms_asset('assets/theme/css/uts-modern.css')) ?>" />
     <script>document.documentElement.classList.add("js");</script>
-    <script src="assets/theme/js/uts-modern.js" defer></script>
-    <script src="assets/theme/js/uts-assistant.js" defer></script>
+    <script src="<?= e(cms_asset('assets/theme/js/uts-modern.js')) ?>" defer></script>
+    <script src="<?= e(cms_asset('assets/theme/js/uts-assistant.js')) ?>" defer></script>
     <script src="sw-connect.js" defer></script>
   </head>
   <body<?= $bodyClass !== '' ? ' class="' . e($bodyClass) . '"' : '' ?>>
@@ -76,7 +76,7 @@ $navIsCurrent = static function (string $url) use ($currentPath): bool {
           <?php endforeach; ?>
         </nav>
 
-        <button class="nav-login" type="button" data-login-open aria-haspopup="dialog" aria-controls="login-dialog" aria-label="<?= cms_text('header.login.button_aria') ?>">
+        <button class="button button-secondary button-small nav-login" type="button" data-login-open aria-haspopup="dialog" aria-controls="login-dialog" aria-label="<?= cms_text('header.login.button_aria') ?>">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" /></svg>
           <span><?= cms_text('header.login.button_label') ?></span>
         </button>

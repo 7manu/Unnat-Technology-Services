@@ -2957,31 +2957,25 @@ h3 {
   gap: 10px;
 }
 
+/* The look comes from .button .button-secondary .button-small, so only the
+   icon spacing is set here — one button language across the whole site. */
 .nav-login {
-  display: inline-flex;
-  gap: 7px;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 14px;
-  color: var(--ink-950);
+  gap: 8px;
+  padding-inline: 16px;
   font-family: var(--font-body);
-  font-size: 0.86rem;
-  font-weight: 700;
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  cursor: pointer;
-  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+  white-space: nowrap;
+}
+
+.nav-login svg {
+  flex: 0 0 auto;
+  opacity: 0.75;
 }
 
 .nav-login:hover {
-  background: var(--surface-blue);
-  border-color: var(--blue-500);
+  transform: translateY(-2px);
 }
 
-.nav-login:active { transform: translateY(1px); }
-.nav-login svg { flex: 0 0 auto; }
+.nav-login:hover svg { opacity: 1; }
 
 /* Dialog ------------------------------------------------------------ */
 .login-dialog {
@@ -3151,7 +3145,12 @@ h3 {
 
 /* The menu button only exists on narrow screens, so drop the gap there. */
 @media (min-width: 901px) {
-  .nav-side { gap: 22px; }
+  .nav-side { gap: 18px; }
+}
+
+/* Touch targets stay at 44px where there is no mouse. */
+@media (max-width: 900px) {
+  .nav-login { min-height: 44px; }
 }
 
 /* Only the smallest phones drop the label; 360px and 375px keep it. */

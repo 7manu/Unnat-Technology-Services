@@ -133,6 +133,26 @@ function cms_excerpt(string $html, int $length = 160): string
     return rtrim(mb_substr($text, 0, $length - 1)) . '…';
 }
 
+/**
+ * Appends the file's modification time to an asset URL.
+ *
+ * .htaccess asks browsers to keep CSS and JS for a week, which is right for
+ * speed but means an edit would otherwise stay invisible until the cache
+ * expired. The stamp changes whenever the file does, so a deploy is picked
+ * up at once and unchanged files stay cached.
+ */
+function cms_asset(string $path): string
+{
+    static $stamps = [];
+
+    if (!array_key_exists($path, $stamps)) {
+        $file = dirname(__DIR__) . '/' . ltrim($path, '/');
+        $stamps[$path] = is_file($file) ? (string) filemtime($file) : '';
+    }
+
+    return $stamps[$path] === '' ? $path : $path . '?v=' . $stamps[$path];
+}
+
 function cms_current_route(): string
 {
     $path = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH);

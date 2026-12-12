@@ -73,9 +73,9 @@ foreach ($menu as $group) {
     <meta name="theme-color" content="#f4f7fd" />
     <link rel="icon" href="assets/images/uts-logo-removebg-removebg-preview-512x512.webp" type="image/webp" />
     <?php /* The admin panel is self-contained: no web fonts, no public theme CSS. */ ?>
-    <link rel="stylesheet" href="assets/theme/css/uts-admin.css" />
+    <link rel="stylesheet" href="<?= e(cms_asset('assets/theme/css/uts-admin.css')) ?>" />
     <title><?= e($viewTitles[$view] ?? 'Admin') ?> | UTS Admin</title>
-    <script src="assets/theme/js/uts-admin.js" defer></script>
+    <script src="<?= e(cms_asset('assets/theme/js/uts-admin.js')) ?>" defer></script>
   </head>
   <body class="admin-shell">
     <a class="skip-link" href="#admin-content">Skip to admin content</a>

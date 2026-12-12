@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/backend/_admin_auth.php';
+require_once __DIR__ . '/backend/cms.php';
 if (adminIsAuthenticated()) {
     header('Location: admin.php', true, 303);
     exit;
@@ -17,7 +18,7 @@ $invalidLogin = ($_GET['error'] ?? '') === 'invalid';
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta name="theme-color" content="#f6f9ff" />
     <link rel="icon" href="assets/images/uts-logo-removebg-removebg-preview-512x512.webp" type="image/webp" />
-    <link rel="stylesheet" href="assets/theme/css/uts-modern.css" />
+    <link rel="stylesheet" href="<?= e(cms_asset('assets/theme/css/uts-modern.css')) ?>" />
     <?php /* Fonts load without blocking the first paint; the system stack shows meanwhile. */ ?>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" media="print" onload="this.media='all'" />
